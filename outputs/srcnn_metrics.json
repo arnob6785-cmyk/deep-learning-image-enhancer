@@ -1,0 +1,6 @@
+{
+    "method": "SRCNN",
+    "validation_images": 10,
+    "average_psnr": 23.34510440826416,
+    "average_ssim": 0.5973882347345352
+}
