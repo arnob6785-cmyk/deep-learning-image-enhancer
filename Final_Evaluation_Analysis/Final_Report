@@ -1,0 +1,104 @@
+# Final Evaluation and Analysis Report
+
+## Deep Learning Image Enhancer
+
+### 1. Introduction
+
+This report presents the final evaluation and analysis of the Deep Learning Image Enhancer project. The main goal of this work is to evaluate the performance of different image enhancement methods and compare their results using image quality metrics.
+
+The evaluation focuses on Bicubic interpolation and three SRCNN-based models: Basic SRCNN, Fine-tuned SRCNN, and Residual SRCNN.
+
+### 2. Objectives
+
+The main objectives of this work are:
+
+- Calculate PSNR and SSIM to measure image quality.
+- Compare Bicubic interpolation with different SRCNN models.
+- Create graphs to compare the evaluation results.
+- Generate visual comparisons between original and enhanced images.
+- Prepare an evaluation report based on the results.
+
+### 3. Evaluation Metrics
+
+**PSNR (Peak Signal-to-Noise Ratio):**
+
+PSNR measures the difference between an original image and an enhanced image. A higher PSNR value generally indicates better image quality and less error.
+
+**SSIM (Structural Similarity Index):**
+
+SSIM measures the similarity between two images based on their structure, brightness, and contrast. Its value usually ranges from 0 to 1. A value closer to 1 indicates greater similarity.
+
+### 4. Methods Compared
+
+Four methods were considered in this evaluation:
+
+1. **Bicubic Interpolation:** A traditional image resizing method used as a baseline.
+2. **Basic SRCNN:** A basic deep learning model for image enhancement.
+3. **Fine-tuned SRCNN:** An improved version of SRCNN with additional fine-tuning.
+4. **Residual SRCNN:** A residual learning-based SRCNN model designed to improve image reconstruction.
+
+### 5. Evaluation Results
+
+The following recorded results were used to compare the methods.
+
+#### 5.1 Existing 50 Images
+
+| Method           |    PSNR |   SSIM |
+| ---------------- | ------: | -----: |
+| Bicubic          | 28.0079 | 0.8421 |
+| Basic SRCNN      | 24.4948 | 0.7508 |
+| Fine-tuned SRCNN | 25.8316 | 0.7840 |
+| Residual SRCNN   | 28.4951 | 0.8573 |
+
+#### 5.2 New 10 Images
+
+| Method           |    PSNR |   SSIM |
+| ---------------- | ------: | -----: |
+| Bicubic          | 25.8334 | 0.7811 |
+| Basic SRCNN      | 23.4407 | 0.6820 |
+| Fine-tuned SRCNN | 24.3758 | 0.7169 |
+| Residual SRCNN   | 26.2087 | 0.8038 |
+
+### 6. Graphical and Visual Analysis
+
+Python scripts were prepared to generate PSNR and SSIM comparison graphs from the evaluation CSV files.
+
+Visual comparison images were also prepared to show the differences between:
+
+- Original high-resolution images
+- Bicubic results
+- Basic SRCNN results
+- Fine-tuned SRCNN results
+- Residual SRCNN results
+
+These graphs and visual comparisons help us understand the performance of each method more clearly.
+
+### 7. Analysis and Discussion
+
+Based on the recorded results, Residual SRCNN achieved the highest PSNR and SSIM values in both evaluation sets.
+
+Basic SRCNN and Fine-tuned SRCNN showed lower values than Bicubic in these experiments. This indicates that the performance of a deep learning model depends on its architecture, training, and parameter settings.
+
+The results suggest that Residual SRCNN performed best among the four methods in the recorded experiments.
+
+### 8. Files and Implementation
+
+The final evaluation folder contains the following files:
+
+- `scripts/evaluate.py` – Calculates PSNR and SSIM for the selected methods.
+- `scripts/create_graphs.py` – Generates PSNR and SSIM comparison graphs.
+- `scripts/create_visual_results.py` – Creates visual comparisons of the images.
+- `scripts/generate_report.py` – Generates an evaluation report from the result CSV files.
+- `NOTEBOOK_RECORDED_RESULTS.md` – Stores the recorded evaluation results.
+- `requirements.txt` – Contains the required Python libraries.
+- `README.md` – Provides instructions for using the evaluation scripts.
+
+### 9. Conclusion
+
+The final evaluation helped compare traditional Bicubic interpolation with different SRCNN-based image enhancement models.
+
+Among the evaluated methods, Residual SRCNN achieved the best results in both recorded evaluation sets based on PSNR and SSIM.
+
+This work provides a clear understanding of image enhancement performance through numerical evaluation, graphical comparison, and visual analysis.
+
+The evaluation and analysis scripts also make the comparison process more organized and repeatable.
