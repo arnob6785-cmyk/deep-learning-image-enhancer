@@ -1,0 +1,6 @@
+{
+    "method": "Residual SRCNN",
+    "validation_images": 10,
+    "average_psnr": 23.92692928314209,
+    "average_ssim": 0.6302206575870514
+}

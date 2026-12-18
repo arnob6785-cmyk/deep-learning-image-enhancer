@@ -1,0 +1,6 @@
+{
+    "method": "Provided LR / Bicubic resize baseline",
+    "validation_images": 10,
+    "average_psnr": 23.132992362976076,
+    "average_ssim": 0.592673522233963
+}

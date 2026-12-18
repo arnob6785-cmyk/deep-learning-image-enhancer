@@ -1,0 +1,6 @@
+{
+    "method": "Fine-tuned SRCNN",
+    "validation_images": 10,
+    "average_psnr": 23.668775749206542,
+    "average_ssim": 0.6139841556549073
+}
