@@ -9,9 +9,9 @@ OUTPUT_DIR.mkdir(exist_ok=True)
 files = {
     "Provided LR": OUTPUT_DIR / "bicubic_metrics.json",
     "SRCNN": OUTPUT_DIR / "srcnn_metrics.json",
+    "Fine-tuned SRCNN": OUTPUT_DIR / "finetuned_srcnn_metrics.json",
     "Residual SRCNN": OUTPUT_DIR / "residual_srcnn_metrics.json"
 }
-
 results = {}
 
 for name, path in files.items():
