@@ -1,0 +1,5 @@
+{
+  "name": "SRCNN Image Enhancer",
+  "description": "Interactive deep learning image enhancement workbench running trained SRCNN, Fine-tuned SRCNN, and Residual SRCNN checkpoints in the browser with validation benchmarks and training curves.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,85 @@
+================================================================================
+        ONE-PAGE PROJECT REPORT: EVALUATION, ANALYSIS & REPORTING
+  Image Enhancement Using SRCNN, Fine-tuned SRCNN, and Residual SRCNN
+================================================================================
+
+Author Role: Project Report, Quantitative Evaluation Synthesis & Error Analysis
+Dataset: 50 RGB JPEG Image Pairs (40 Training / 10 Validation, Seed 42)
+Models Compared: Provided LR Baseline, Basic SRCNN, Fine-tuned SRCNN, Residual SRCNN
+
+
+1. OVERVIEW OF MY CONTRIBUTION
+--------------------------------------------------------------------------------
+While my teammates designed, trained, and implemented the deep learning models,
+my responsibility was compiling the experimental results, documenting the
+methodology and limitations, and presenting a clear comparative evaluation. To
+strengthen the report beyond simple average scores, I also added an interactive
+Report & Error Analysis section to the web app that audits each of the 10
+validation images individually, tracks per-image win rates, highlights best-
+and worst-case improvements, and supports one-click CSV, Markdown, summary, and
+PDF report exports.
+
+
+2. EXPERIMENTAL SETUP & EVALUATION METRICS
+--------------------------------------------------------------------------------
+All models were evaluated on the exact same 10 held-out validation images using
+a fixed random seed (42) for fairness. Each neural network contains 20,099
+trainable parameters across three convolutional layers (9x9 -> 1x1 -> 5x5) and
+was trained using the Adam optimizer (learning rate 0.0001), MSE loss, 64x64
+patches, and batch size 8:
+  - Basic SRCNN: 20 epochs of direct RGB reconstruction.
+  - Fine-tuned SRCNN: Best Basic SRCNN checkpoint trained for 30 more epochs.
+  - Residual SRCNN: 20 epochs predicting a residual added to the input image
+    (Output = Input + Residual), with the final layer initialized to zero.
+
+Reconstruction quality was measured with two standard image metrics:
+  - PSNR (dB): Measures pixel-level reconstruction accuracy (higher is better).
+  - SSIM (0-1): Measures structural, luminance, and contrast similarity using
+    an 11x11 Gaussian window (sigma 1.5; higher is better).
+
+
+3. OFFICIAL BENCHMARK RESULTS (10 VALIDATION IMAGES)
+--------------------------------------------------------------------------------
+Method                    Avg PSNR (dB)    Gain vs LR    Avg SSIM    Gain vs LR
+--------------------------------------------------------------------------------
+Provided LR Baseline         23.1330            --        0.5927          --
+Basic SRCNN                  23.3451        +0.2121       0.5974      +0.0047
+Fine-tuned SRCNN             23.6688        +0.5358       0.6140      +0.0213
+Residual SRCNN (Best)        23.9269        +0.7939       0.6302      +0.0375
+--------------------------------------------------------------------------------
+
+Key Findings:
+  - All three learned models outperformed the provided LR baseline on both
+    PSNR and SSIM.
+  - Extended fine-tuning improved Basic SRCNN by +0.3237 dB PSNR and +0.0166
+    SSIM, confirming that the baseline model had not fully converged.
+  - Residual SRCNN delivered the best overall performance with +0.7939 dB PSNR
+    and +0.0375 SSIM over the baseline, demonstrating that residual learning
+    stabilizes optimization and better preserves image structure.
+
+
+4. PER-IMAGE AUDIT & REPORT TOOLING
+--------------------------------------------------------------------------------
+Averages alone can hide inconsistent predictions across different image types.
+The Report tab added to the web app performs an automated per-image audit by
+recomputing PSNR and SSIM for every validation image across all four methods.
+It provides:
+  - Per-image win rate (how many of the 10 test images Residual SRCNN won).
+  - Best-case vs. hardest-case spotlight cards with direct visual inspection
+    links to compare Input LR, Residual SRCNN, and Ground Truth HR.
+  - Sortable validation audit table (by PSNR gain, Residual PSNR, or filename).
+  - One-click exports: Copy Summary, Copy Markdown Table, Download CSV, and
+    Print / Save PDF for direct inclusion in slides and written submissions.
+
+
+5. LIMITATIONS & CONCLUSION
+--------------------------------------------------------------------------------
+The dataset is small (50 image pairs total; 10 validation images), training was
+performed on CPU, and the supplied LR and HR images share identical dimensions
+(so the baseline reflects the provided LR images rather than a separate bicubic
+downscaling step). In addition, minor differences (~0.05 dB) may occur when
+recomputing metrics in the browser from saved JPEG previews instead of raw
+floating-point tensors. Despite these constraints, the results consistently
+show that fine-tuning and global residual learning meaningfully improve image
+reconstruction quality, with Residual SRCNN standing out as the strongest model.
+================================================================================
