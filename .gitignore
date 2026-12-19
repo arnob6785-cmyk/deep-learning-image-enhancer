@@ -1,0 +1,24 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter files
+.ipynb_checkpoints/
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Temporary inspection files
+notebook_output.txt
+training_code_check.txt
+temp_meheraj_reports/
+
+# Python model cache and temporary files
+*.tmp
